@@ -1,2 +1,3 @@
 # trusted-reusable-workflow
-Same-owner reusable workflow control for GitHub Actions OIDC and secret propagation tests.
+
+Same-owner reusable workflow used as a control case for OIDC and canary secret propagation experiments.
