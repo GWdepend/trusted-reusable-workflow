@@ -1,0 +1,26 @@
+name: trusted_reusable_oidc_probe
+
+on:
+  workflow_call:
+    inputs:
+      audience:
+        required: false
+        type: string
+        default: sts.amazonaws.com
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  same_owner_reusable_probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe from same-owner reusable workflow
+        shell: bash
+        run: |
+          if [[ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" && -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]]; then
+            echo "[trusted-reusable] OIDC request environment is available"
+          else
+            echo "[trusted-reusable] OIDC request environment is not available"
+          fi
